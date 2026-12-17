@@ -39,6 +39,7 @@ h2{font-family:'Pinyon Script',cursive;font-size:clamp(44px,7vw,76px);line-heigh
 .sheet.sage{background-color:var(--sage)}
 .sheet.cream{background-color:var(--paper)}
 .sheet.trace{background-color:rgba(226,160,178,.75);backdrop-filter:blur(1px)}
+.sheet.rose{background-color:#d6a0b0}
 .tilt:hover{box-shadow:0 24px 34px -16px rgba(0,0,0,.55)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-block;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--cream);transition:transform .2s,background .2s,color .2s}
@@ -65,7 +66,8 @@ h2{font-family:'Pinyon Script',cursive;font-size:clamp(44px,7vw,76px);line-heigh
 .fields small{display:block;font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
 .fields span{font:600 18px/1.15 Caveat,cursive;display:block}
 .intro{margin:14px 0 0 14px;font-size:14px}
-.pol{position:absolute;right:5%;top:3%;width:25%;aspect-ratio:1/1.12;background:#fff;padding:10px 10px 36px;transform:rotate(5deg);box-shadow:0 16px 26px -14px rgba(0,0,0,.6);cursor:grab;touch-action:none;z-index:5}
+.pol{position:absolute;right:1%;top:3%;width:25%;aspect-ratio:1/1.12;background:#fff;padding:10px 10px 36px;transform:rotate(5deg);box-shadow:0 16px 26px -14px rgba(0,0,0,.6);cursor:grab;touch-action:none;z-index:5}
+.pol img{width:100%;height:100%;display:block;object-fit:cover;object-position:76% center}
 .pol .cap2{position:absolute;bottom:4px;left:0;right:0;text-align:center;font:400 24px 'Pinyon Script',cursive}
 .clip{position:absolute;top:-22px;left:10%;width:18px;height:54px;border:2px solid #9aa0a6;border-radius:9px;transform:rotate(8deg);pointer-events:none}
 .leather{position:absolute;right:6%;bottom:8%;width:22%;height:20%;background:var(--leather) var(--grain);transform:rotate(-5deg);box-shadow:0 10px 18px -10px rgba(0,0,0,.6);z-index:2;display:grid;place-items:center;font:400 30px 'Pinyon Script',cursive;color:rgba(255,255,255,.55);cursor:grab;touch-action:none}
@@ -82,6 +84,37 @@ h2{font-family:'Pinyon Script',cursive;font-size:clamp(44px,7vw,76px);line-heigh
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .facts span{border:1px solid var(--ink);padding:1px 9px;font-size:11px}
 
+/* scrapbook book */
+.bookwrap{position:relative;max-width:900px;margin:0 auto;padding:14px;background:var(--leather) var(--grain);box-shadow:0 22px 34px -18px rgba(0,0,0,.65);transform:rotate(-1deg);outline-offset:6px}
+.book{position:relative;width:100%;aspect-ratio:1.5/1;perspective:2200px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.book::after{content:"";position:absolute;left:calc(50% - 14px);top:0;width:28px;height:100%;pointer-events:none;z-index:200;background:linear-gradient(90deg,transparent,rgba(31,31,26,.28) 46%,rgba(31,31,26,.38) 50%,rgba(31,31,26,.28) 54%,transparent)}
+.half,.face{background:var(--paper) var(--grain)}
+.half{position:absolute;top:0;width:50%;height:100%;overflow:hidden}
+.half.l{left:0}
+.half.r{left:50%}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.45,.05,.25,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face::before,.half::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3}
+.face.front::before,.half.r::before{background:linear-gradient(90deg,rgba(31,31,26,.2),transparent 14%)}
+.face.back::before,.half.l::before{background:linear-gradient(270deg,rgba(31,31,26,.2),transparent 14%)}
+.pg{position:absolute;inset:0;display:grid;place-items:center;padding:9%}
+.pic{position:relative;width:100%;max-height:100%;background:#fff;padding:3.5% 3.5% 0;box-shadow:0 10px 18px -12px rgba(0,0,0,.6);transform:rotate(var(--r,0deg))}
+.pic .ph{position:relative;aspect-ratio:4/3.3;overflow:hidden;background:repeating-linear-gradient(45deg,#e7bfcb 0 12px,#f0d3db 12px 24px)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic .ph.miss img{display:none}
+.pic .ph.miss::after{content:attr(data-miss);position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:11px;padding:8px}
+.pic b{display:block;text-align:center;font:600 clamp(14px,2.3vw,22px)/1.2 Caveat,cursive;padding:6px 0 7px}
+.tape{position:absolute;top:-12px;left:50%;width:34%;height:22px;background:rgba(213,138,160,.7);transform:translateX(-50%) rotate(-3deg);z-index:2}
+.blank{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10%}
+.blank .t{font:400 clamp(30px,5.4vw,54px)/1.05 'Pinyon Script',cursive}
+.blank .s{font:600 clamp(13px,2vw,19px)/1.2 Caveat,cursive;margin-top:8px}
+.bookbar{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:30px}
+.bookbar .btn{cursor:pointer;font-family:inherit}
+.bookbar .btn:disabled{opacity:.35;pointer-events:none}
+#spread{font-size:22px;min-width:90px;text-align:center}
+
 /* projects */
 .spot{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}
 .index{background:var(--mauve) var(--grain);padding:22px;transform:rotate(-2deg);box-shadow:0 20px 30px -18px rgba(0,0,0,.65)}
@@ -96,7 +129,9 @@ h2{font-family:'Pinyon Script',cursive;font-size:clamp(44px,7vw,76px);line-heigh
 #card{transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.3);--r:1.5deg;min-height:360px}
 #card.swap{opacity:0;transform:translateY(14px) rotate(3deg)}
 #card h3{font:400 clamp(40px,5vw,58px)/1.05 'Pinyon Script',cursive;margin:4px 0 8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 10px}
+.badge.win{background:var(--ink);color:var(--cream)}
 .stack{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .stack i{font-style:normal;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.55);border:1px solid rgba(31,31,26,.35);padding:1px 9px}
 .stat{display:flex;align-items:baseline;gap:12px;margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--ink)}
@@ -128,7 +163,13 @@ h2{font-family:'Pinyon Script',cursive;font-size:clamp(44px,7vw,76px);line-heigh
 .awards .sheet{text-align:center;padding-top:30px;font-size:13px}
 .em{font-size:32px;display:block;margin-bottom:6px}
 .awards b{display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
-.certs{margin-top:34px;font-size:26px}
+.certs{margin-top:46px}
+.certs h3{font:400 40px/1.1 'Pinyon Script',cursive;margin-bottom:14px}
+.cert-list{display:flex;flex-wrap:wrap;gap:12px}
+.cert-list a{display:inline-block;text-decoration:none;color:var(--ink);cursor:pointer;border:1.5px solid var(--ink);background:var(--c,var(--paper));font:700 11px Figtree,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;box-shadow:3px 3px 0 var(--ink);transform:rotate(var(--r,0deg));transition:transform .2s}
+.cert-list a:hover{transform:rotate(0deg) translateY(-2px);background:#fff}
+.cert-list a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.certs .cap{margin:0 0 14px}
 
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px}
@@ -161,6 +202,10 @@ section{padding:56px 18px}
 .about,.spot{grid-template-columns:1fr}.about .cols{grid-template-columns:1fr}
 .trace{position:relative;right:auto;bottom:auto;width:100%;margin-top:18px}
 .tabs{grid-template-columns:repeat(2,1fr)}
+.bookwrap{padding:8px}
+.pg{padding:8% 7%}
+.pic .ph.miss::after{font-size:9px}
+.tape{height:14px;top:-8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -169,7 +214,7 @@ section{padding:56px 18px}
 <div class="frame">
 
 <header id="top">
-<nav><a href="#top">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Toolkit</a></nav>
+<nav><a href="#top">Home</a><a href="#about">About</a><a href="#scrapbook">Scrapbook</a><a href="#work">Projects</a><a href="#skills">Toolkit</a></nav>
 <h1 class="brand"><a href="#top">Meenakchi Subramanian</a></h1>
 <nav><a href="#exp">Experience</a><a href="#community">Community</a><a href="#wins">Wins</a><a href="#hello">Contact</a></nav>
 </header>
@@ -194,12 +239,13 @@ section{padding:56px 18px}
 <div class="btns"><a class="btn" href="#work">See my projects</a><a class="btn alt" href="#hello">Say hello</a></div>
 </div>
 
-<div class="pol" data-drag><span class="clip"></span><div class="ph" style="height:100%">another photo<br>goes here</div><div class="cap2">Meenakchi</div></div>
+<div class="pol" data-drag><span class="clip"></span><img src="assets/frontpic2.jpeg" alt="Meenakchi presenting at an event"><div class="cap2">Meenakchi</div></div>
 <div class="leather" data-drag>MS</div>
 
-<span class="tag" data-drag style="left:5%;bottom:20%;--r:-6deg">NeuralSprint Top 5</span>
+<span class="tag" data-drag style="left:4%;bottom:27%;--r:3deg;background:var(--ink);color:var(--cream)">Startup Showdown Winner</span>
+<span class="tag" data-drag style="left:5%;bottom:19%;--r:-6deg">NeuralSprint Top 5</span>
 <span class="tag" data-drag style="left:15%;bottom:9%;--r:4deg;background:var(--blue)">Diploma in CS</span>
-<span class="tag" data-drag style="left:3%;bottom:31%;--r:5deg;background:var(--sage)">NYAA Gold</span>
+<span class="tag" data-drag style="left:42%;bottom:3%;--r:5deg;background:var(--sage)">NYAA Gold</span>
 <span class="tag" data-drag style="left:27%;bottom:2.5%;--r:-3deg;background:#f1c9d5">Data &amp; AI minor</span>
 
 <span class="star" data-drag style="left:2%;top:3%"></span>
@@ -230,6 +276,21 @@ section{padding:56px 18px}
 </div>
 </section>
 
+<section id="scrapbook">
+<h2>my scrapbook</h2>
+<div class="bookwrap" id="bookwrap" tabindex="0" role="group" aria-roledescription="photo book" aria-label="Scrapbook photo book. Use the arrow keys or the buttons to turn pages.">
+<div class="book" id="book">
+<div class="half l"><div class="blank"><div><div class="t">my scrapbook</div><div class="hand s">click the page to flip</div></div></div></div>
+<div class="half r"><div class="blank"><div><div class="t">the end</div><div class="hand s">click the left page to go back</div></div></div></div>
+</div>
+</div>
+<div class="bookbar">
+<button class="btn alt" id="prev" type="button" aria-label="Previous page">Back</button>
+<span id="spread" class="hand" aria-live="polite">1 / 1</span>
+<button class="btn" id="next" type="button" aria-label="Next page">Next</button>
+</div>
+</section>
+
 <section id="work">
 <h2>my projects</h2>
 <div class="spot">
@@ -256,13 +317,25 @@ section{padding:56px 18px}
 <section id="wins">
 <h2>wins &amp; papers</h2>
 <div class="awards">
+<div class="sheet sage tilt" style="--r:2deg"><span class="em"></span><b>The Startup Showdown 2026</b>Winner with PriorPilot</div>
 <div class="sheet cream tilt" style="--r:-2deg"><span class="em"></span><b>NeuralSprint 2026</b>Top 5 finalist with PriorPilot</div>
-<div class="sheet cream tilt" style="--r:-2deg"><span class="em"></span><b>The Startup Showdown 2026</b>Top 5 finalist with PriorPilot</div>
 <div class="sheet blue tilt" style="--r:1.5deg"><span class="em"></span><b>EnergizED Hackathon 2025</b>Finalist with CalorieSnap</div>
 <div class="sheet sage tilt" style="--r:-1deg"><span class="em"></span><b>NYAA Gold Award</b>and CCA Gold with honors</div>
-<div class="sheet trace tilt" style="--r:2deg;position:relative;right:auto;bottom:auto;width:auto"><span class="em"></span><b>Published preprint</b>Graph Attention Networks for supply chain risk, on <a href="https://doi.org/10.13140/RG.2.2.11946.99520">ResearchGate</a></div>
+<div class="sheet rose tilt" style="--r:2deg"><span class="em"></span><b>Published preprint</b>Graph Attention Networks for supply chain risk, on <a href="https://doi.org/10.13140/RG.2.2.11946.99520">ResearchGate</a></div>
 </div>
-<p class="hand certs">certs: Anthropic MCP · AI Singapore · Deloitte Data Analytics · SP Data &amp; Analytics · Semrush · LinkedIn Algo Trading</p>
+<div class="certs">
+<h3>certifications</h3>
+<p class="cap">Tap a cert to see the certificate!</p>
+<div class="cert-list">
+<a style="--r:-2deg" href="assets/certs/anthropic-mcp.jpg" target="_blank" rel="noopener">Anthropic MCP</a>
+<a style="--r:1.5deg;--c:var(--blue)" href="assets/certs/ai-singapore.png" target="_blank" rel="noopener">ASEAN Youth Challenge</a>
+<a style="--r:-1deg;--c:var(--sage)" href="assets/certs/deloitte-data-analytics.png" target="_blank" rel="noopener">Deloitte Data Analytics</a>
+<a style="--r:2deg;--c:#f1c9d5" href="assets/certs/sp-data-analytics.png" target="_blank" rel="noopener">SP Data &amp; Analytics</a>
+<a style="--r:-1.5deg" href="assets/certs/semrush.png" target="_blank" rel="noopener">Semrush</a>
+<a style="--r:1deg;--c:var(--blue)" href="assets/certs/linkedin-algo-trading.png" target="_blank" rel="noopener">LinkedIn Algo Trading</a>
+<a style="--r:-2deg" href="assets/certs/AITrainer.jpg" target="_blank" rel="noopener">AI Trainer</a>
+</div>
+</div>
 </section>
 
 <section id="skills">
@@ -279,12 +352,12 @@ section{padding:56px 18px}
 </section>
 
 <div class="mark" aria-hidden="true">Meenakchi Subramanian</div>
-<footer class="hand">made with love & paper scraps ♡</footer>
+<footer class="hand">made with love &amp; paper scraps ♡</footer>
 </div>
 
 <script>
 const P=[
-{t:"PriorPilot",b:"NeuralSprint Top 5",s:"React,TypeScript,Vite,Tailwind,Node,Auth0 Token Vault,Epic FHIR R4,OpenAI",d:"An AI agent that securely pulls patient data from Epic FHIR APIs, extracts diagnoses, medications, allergies and labs, then drafts a prior-authorization summary for a clinician to review. Auth0 Token Vault holds the credentials, so no secrets live in the app.",k:"Top 5",kl:"finalist, NeuralSprint 2026",l:"https://github.com/meenakchi/priorpilot"},
+{t:"PriorPilot",b:"Winner",b2:"NeuralSprint Top 5",s:"React,TypeScript,Vite,Tailwind,Node,Auth0 Token Vault,Epic FHIR R4,OpenAI",d:"An AI agent that securely pulls patient data from Epic FHIR APIs, extracts diagnoses, medications, allergies and labs, then drafts a prior-authorization summary for a clinician to review. Auth0 Token Vault holds the credentials, so no secrets live in the app.",k:"Winner",kl:"The Startup Showdown 2026, Top 5 at NeuralSprint 2026",l:"https://github.com/meenakchi/priorpilot"},
 {t:"Supply Chain Risk",b:"Published preprint",s:"Python,PyTorch,PyG,FastAPI,React,NetworkX,Plotly.js",d:"Companies and supply links become a graph, and a 3-layer Graph Attention Network predicts how a disruption cascades. 1,000+ Monte Carlo runs give confidence intervals, and the dashboard covers six scenarios with Value-at-Risk views.",k:"under 100ms",kl:"per prediction, validation MSE below 0.03",l:"https://github.com/meenakchi/supplychainAI"},
 {t:"YouthScout SG",b:"Installable PWA",s:"JavaScript,Python,SQLite,Supabase,PWA",d:"One personalised feed for Singapore youth opportunities like hackathons, fellowships and internships. A scheduled scraper de-duplicates listings, and the app adds deadline countdowns, .ics export, reminders and synced accounts.",k:"1 feed",kl:"for every opportunity",l:"https://github.com/meenakchi"},
 {t:"zombie-remote",b:"Web3 tool",s:"JavaScript,ethers.js v6,EIP-1193,4byte.directory",d:"Paste an Ethereum contract address and get an inspectable interface. It uses a verified ABI when there is one, otherwise scans bytecode for function selectors, and flags recovered signatures as heuristic so people verify before signing.",k:"0 backend",kl:"wallet-connected read and write forms",l:"https://github.com/meenakchi"},
@@ -313,7 +386,8 @@ const tabs=$("#tabs"),card=$("#card");
 function show(i,first){
  const p=P[i];
  tabs.querySelectorAll(".cell").forEach((t,j)=>t.setAttribute("aria-selected",j==i));
- const fill=()=>{card.innerHTML=`<span class="badge">${p.b}</span><h3>${p.t}</h3><div class="stack">${chips(p.s)}</div><p>${p.d}</p><div class="stat"><b>${p.k}</b><span>${p.kl}</span></div><div class="btns"><a class="btn" href="${p.l}">View on GitHub</a></div>`;card.classList.remove("swap")};
+ const badges=`<div class="badges"><span class="badge${p.b2?" win":""}">${p.b}</span>${p.b2?`<span class="badge">${p.b2}</span>`:""}</div>`;
+ const fill=()=>{card.innerHTML=`${badges}<h3>${p.t}</h3><div class="stack">${chips(p.s)}</div><p>${p.d}</p><div class="stat"><b>${p.k}</b><span>${p.kl}</span></div><div class="btns"><a class="btn" href="${p.l}">View on GitHub</a></div>`;card.classList.remove("swap")};
  if(first)return fill();
  card.classList.add("swap");setTimeout(fill,230);
 }
@@ -324,12 +398,52 @@ E.forEach((e,i)=>{const r=document.createElement("div");r.className="row";r.data
 const cw=$("#chips"),note=$("#note");
 C.forEach(c=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--c",`var(${c[2]})`);b.textContent=c[0];b.onclick=()=>{note.style.transform="rotate(-2deg) scale(.97)";setTimeout(()=>{note.innerHTML=`<h3>${c[0]}</h3><p style="margin:0">${c[1]}</p>`;note.style.transform=""},150)};cw.append(b)});
 $("#skill-list").innerHTML=Object.entries(S).map(([k,v],i)=>`<div class="sheet ${["cream","blue","sage","cream"][i%4]} tilt" style="--r:${[-1,1.2,-.6,.8][i%4]}deg"><h3>${k}</h3><div class="stack">${chips(v)}</div></div>`).join("");
+
+/* scrapbook book
+   Swap src and cap for your own photos. Pages pair up left/right as you flip.
+   Put images in assets/scrapbook/ (any extension, just match the src). */
+const BOOK=[
+{src:"assets/frontpic.jpeg",cap:"hello from me"},
+{src:"assets/frontpic2.jpeg",cap:"on stage"},
+{src:"assets/scrapbook/3.jpg",cap:"Startup Showdown 2026"},
+{src:"assets/scrapbook/4.jpg",cap:"teaching at Kodecoon"},
+{src:"assets/scrapbook/5.jpg",cap:"Apple Developers Society"},
+{src:"assets/scrapbook/6.jpg",cap:"SP Open House"},
+{src:"assets/scrapbook/7.jpg",cap:"AI workshop day"},
+{src:"assets/scrapbook/8.jpg",cap:"hackathon nights"}];
+(()=>{
+ const book=$("#book"),wrap=$("#bookwrap"),prev=$("#prev"),next=$("#next"),label=$("#spread");
+ const N=Math.ceil(BOOK.length/2);let cur=0;
+ const page=(p,i)=>p?`<div class="pg"><div class="pic" style="--r:${i%2?1.6:-1.6}deg"><span class="tape"></span><div class="ph" data-miss="add photo ${i+1}"><img src="${p.src}" alt="${p.cap}" loading="lazy" onerror="this.parentNode.classList.add('miss')"></div><b>${p.cap}</b></div></div>`:"";
+ const leaves=[];
+ for(let i=0;i<N;i++){
+  const l=document.createElement("div");l.className="leaf";
+  l.innerHTML=`<div class="face front">${page(BOOK[2*i],2*i)}</div><div class="face back">${page(BOOK[2*i+1],2*i+1)}</div>`;
+  book.append(l);leaves.push(l);
+ }
+ const settle=(l,i)=>l.style.zIndex=l.classList.contains("flipped")?i+1:N-i;
+ leaves.forEach(settle);
+ function sync(){
+  prev.disabled=cur===0;next.disabled=cur===N;
+  label.textContent=`${cur+1} / ${N+1}`;
+ }
+ function go(d){
+  if(d>0&&cur<N){const i=cur;const l=leaves[i];l.style.zIndex=N+5;l.classList.add("flipped");cur++;setTimeout(()=>settle(l,i),1000)}
+  else if(d<0&&cur>0){cur--;const i=cur;const l=leaves[i];l.style.zIndex=N+5;l.classList.remove("flipped");setTimeout(()=>settle(l,i),1000)}
+  sync();
+ }
+ book.addEventListener("click",e=>{const r=book.getBoundingClientRect();go(e.clientX>r.left+r.width/2?1:-1)});
+ prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+ wrap.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+ sync();
+})();
+
 document.querySelectorAll("[data-drag]").forEach(n=>{let sx,sy,ox=0,oy=0,on=0;
  n.addEventListener("pointerdown",e=>{on=1;sx=e.clientX-ox;sy=e.clientY-oy;n.setPointerCapture(e.pointerId);n.classList.add("drag-on")});
  n.addEventListener("pointermove",e=>{if(!on)return;ox=e.clientX-sx;oy=e.clientY-sy;n.style.translate=`${ox}px ${oy}px`});
  n.addEventListener("pointerup",()=>{on=0;n.classList.remove("drag-on")})});
 addEventListener("pointerdown",e=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(let i=0;i<6;i++){const s=document.createElement("span");s.className="spark";s.textContent=["✦","♡","✿","★"][i%4];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";s.style.setProperty("--x",(Math.random()*90-45)+"px");s.style.setProperty("--y",(Math.random()*-80-10)+"px");document.body.append(s);setTimeout(()=>s.remove(),800)}});
-document.querySelectorAll(".tilt").forEach(c=>{const base=getComputedStyle(c).getPropertyValue("--r")||"0deg";c.addEventListener("mousemove",e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5;c.style.transform=`rotate(${x*3}deg) translateY(-5px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
+document.querySelectorAll(".tilt").forEach(c=>{c.addEventListener("mousemove",e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5;c.style.transform=`rotate(${x*3}deg) translateY(-5px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
 </script>
 </body>
 </html>
